@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import "./App.css";
 
-const API_URL = "http://localhost:8000/jobs";
+const API_URL = "https://beep-job-feed-kr1j.onrender.com/jobs";
 
 function App() {
   const [jobs, setJobs] = useState([]);
