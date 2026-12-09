@@ -1,8 +1,20 @@
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
 from jobfeed.feed import load, search
 
 app = FastAPI(title="Beep Job Search API")
+
+# Allow the React frontend to communicate with FastAPI
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 
 @app.get("/jobs")
 def get_jobs(
